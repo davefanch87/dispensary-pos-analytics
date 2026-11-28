@@ -1,0 +1,9 @@
+market,tax_type,rate
+CO,local,0.04
+CO,sales,0.029
+CO,state_excise,0.15
+IL,local,0.03
+IL,sales,0.0625
+IL,state_excise,0.1
+MI,sales,0.06
+MI,state_excise,0.1

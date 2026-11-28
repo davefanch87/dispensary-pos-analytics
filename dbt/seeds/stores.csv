@@ -1,0 +1,15 @@
+store_id,vendor,vendor_store_code,store_name,city,market,timezone,license_number
+ll_den_01,leafledger,ll_den_01,Mile High Leaf - LoDo,Denver,CO,America/Denver,402R-83910
+ll_den_02,leafledger,ll_den_02,Mile High Leaf - Highlands,Denver,CO,America/Denver,402R-14692
+ll_bou_01,leafledger,ll_bou_01,Flatirons Cannabis Co.,Boulder,CO,America/Denver,402R-03378
+ll_cos_01,leafledger,ll_cos_01,Pikes Peak Provisions,Colorado Springs,CO,America/Denver,402R-97296
+ll_det_01,leafledger,ll_det_01,Motor City Botanicals,Detroit,MI,America/Detroit,AU-R-036148
+ll_ann_01,leafledger,ll_ann_01,Huron Valley Herb,Ann Arbor,MI,America/Detroit,AU-R-032198
+gt_lan_01,greentill,GT-LAN-1,Capitol Greens - East,Lansing,MI,America/Detroit,AU-R-029356
+gt_lan_02,greentill,GT-LAN-2,Capitol Greens - West,Lansing,MI,America/Detroit,AU-R-018389
+gt_det_01,greentill,GT-DET-1,Capitol Greens - Midtown,Detroit,MI,America/Detroit,AU-R-096630
+gt_chi_01,greentill,GT-CHI-1,Lakeshore Leaf - River North,Chicago,IL,America/Chicago,284.013534-AUDO
+gt_nap_01,greentill,GT-NAP-1,Lakeshore Leaf - Naperville,Naperville,IL,America/Chicago,284.088796-AUDO
+cnp_chi_01,canopy,CNP-CHI-01,Prairie Dispensary - Loop,Chicago,IL,America/Chicago,284.097180-AUDO
+cnp_chi_03,canopy,CNP-CHI-03,Prairie Dispensary - Wicker Park,Chicago,IL,America/Chicago,284.071582-AUDO
+cnp_evn_01,canopy,CNP-EVN-01,Prairie Dispensary - Evanston,Evanston,IL,America/Chicago,284.011495-AUDO
