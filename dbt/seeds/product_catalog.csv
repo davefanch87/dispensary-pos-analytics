@@ -1,0 +1,209 @@
+product_id,sku,product_name,brand,category,strain,weight_g,thc_mg,thc_pct,list_price
+prd_0001,BD-1G-FLW,Blue Dream,,flower,Blue Dream,1.0,,24.3,10.00
+prd_0002,BD-3.5G-FLW,Blue Dream,,flower,Blue Dream,3.5,,24.3,31.00
+prd_0003,BD-7G-FLW,Blue Dream,,flower,Blue Dream,7.0,,24.3,56.00
+prd_0004,GG4-1G-FLW,Gorilla Glue #4,,flower,Gorilla Glue #4,1.0,,19.1,15.00
+prd_0005,GG4-3.5G-FLW,Gorilla Glue #4,,flower,Gorilla Glue #4,3.5,,19.1,48.00
+prd_0006,GG4-7G-FLW,Gorilla Glue #4,,flower,Gorilla Glue #4,7.0,,19.1,86.00
+prd_0007,GG4-28G-FLW,Gorilla Glue #4,,flower,Gorilla Glue #4,28.0,,19.1,269.00
+prd_0008,SD-1G-FLW,Sour Diesel,,flower,Sour Diesel,1.0,,17.4,13.00
+prd_0009,SD-3.5G-FLW,Sour Diesel,,flower,Sour Diesel,3.5,,17.4,42.00
+prd_0010,WC-1G-FLW,Wedding Cake,,flower,Wedding Cake,1.0,,29.6,13.00
+prd_0011,WC-3.5G-FLW,Wedding Cake,,flower,Wedding Cake,3.5,,29.6,42.00
+prd_0012,WC-28G-FLW,Wedding Cake,,flower,Wedding Cake,28.0,,29.6,235.00
+prd_0013,G-1G-FLW,Gelato,,flower,Gelato,1.0,,25.3,17.00
+prd_0014,G-3.5G-FLW,Gelato,,flower,Gelato,3.5,,25.3,54.00
+prd_0015,G-7G-FLW,Gelato,,flower,Gelato,7.0,,25.3,97.00
+prd_0016,GSC-3.5G-FLW,Girl Scout Cookies,,flower,Girl Scout Cookies,3.5,,21.2,36.00
+prd_0017,GSC-14G-FLW,Girl Scout Cookies,,flower,Girl Scout Cookies,14.0,,21.2,115.00
+prd_0018,PE-1G-FLW,Pineapple Express,,flower,Pineapple Express,1.0,,19.4,14.00
+prd_0019,PE-3.5G-FLW,Pineapple Express,,flower,Pineapple Express,3.5,,19.4,44.00
+prd_0020,OK-3.5G-FLW,OG Kush,,flower,OG Kush,3.5,,26.9,37.00
+prd_0021,OK-7G-FLW,OG Kush,,flower,OG Kush,7.0,,26.9,67.00
+prd_0022,GP-3.5G-FLW,Granddaddy Purple,,flower,Granddaddy Purple,3.5,,26.1,36.00
+prd_0023,GP-28G-FLW,Granddaddy Purple,,flower,Granddaddy Purple,28.0,,26.1,202.00
+prd_0024,JH-3.5G-FLW,Jack Herer,,flower,Jack Herer,3.5,,23.9,38.00
+prd_0025,NL-1G-FLW,Northern Lights,,flower,Northern Lights,1.0,,17.9,14.00
+prd_0026,NL-3.5G-FLW,Northern Lights,,flower,Northern Lights,3.5,,17.9,45.00
+prd_0027,GC-3.5G-FLW,Green Crack,,flower,Green Crack,3.5,,16.9,42.00
+prd_0028,GC-7G-FLW,Green Crack,,flower,Green Crack,7.0,,16.9,76.00
+prd_0029,WW-3.5G-FLW,White Widow,,flower,White Widow,3.5,,17.6,47.00
+prd_0030,WW-7G-FLW,White Widow,,flower,White Widow,7.0,,17.6,85.00
+prd_0031,WW-14G-FLW,White Widow,,flower,White Widow,14.0,,17.6,150.00
+prd_0032,DP-3.5G-FLW,Durban Poison,,flower,Durban Poison,3.5,,26.1,46.00
+prd_0033,DP-7G-FLW,Durban Poison,,flower,Durban Poison,7.0,,26.1,83.00
+prd_0034,Z-3.5G-FLW,Zkittlez,,flower,Zkittlez,3.5,,18.8,41.00
+prd_0035,Z-28G-FLW,Zkittlez,,flower,Zkittlez,28.0,,18.8,230.00
+prd_0036,R-3.5G-FLW,Runtz,,flower,Runtz,3.5,,16.3,41.00
+prd_0037,R-7G-FLW,Runtz,,flower,Runtz,7.0,,16.3,74.00
+prd_0038,ICC-3.5G-FLW,Ice Cream Cake,,flower,Ice Cream Cake,3.5,,17.2,45.00
+prd_0039,ICC-14G-FLW,Ice Cream Cake,,flower,Ice Cream Cake,14.0,,17.2,144.00
+prd_0040,PP-3.5G-FLW,Purple Punch,,flower,Purple Punch,3.5,,18.3,46.00
+prd_0041,PP-7G-FLW,Purple Punch,,flower,Purple Punch,7.0,,18.3,83.00
+prd_0042,PP-28G-FLW,Purple Punch,,flower,Purple Punch,28.0,,18.3,258.00
+prd_0043,M1-1G-FLW,MAC 1,,flower,MAC 1,1.0,,29.9,16.00
+prd_0044,M1-3.5G-FLW,MAC 1,,flower,MAC 1,3.5,,29.9,50.00
+prd_0045,M1-7G-FLW,MAC 1,,flower,MAC 1,7.0,,29.9,90.00
+prd_0046,M1-14G-FLW,MAC 1,,flower,MAC 1,14.0,,29.9,160.00
+prd_0047,DSD-3.5G-FLW,Do-Si-Dos,,flower,Do-Si-Dos,3.5,,16.1,52.00
+prd_0048,DSD-28G-FLW,Do-Si-Dos,,flower,Do-Si-Dos,28.0,,16.1,291.00
+prd_0049,SC-3.5G-FLW,Strawberry Cough,,flower,Strawberry Cough,3.5,,25.4,36.00
+prd_0050,SC-28G-FLW,Strawberry Cough,,flower,Strawberry Cough,28.0,,25.4,202.00
+prd_0051,T-1G-FLW,Tangie,,flower,Tangie,1.0,,21.7,11.00
+prd_0052,T-3.5G-FLW,Tangie,,flower,Tangie,3.5,,21.7,33.00
+prd_0053,T-7G-FLW,Tangie,,flower,Tangie,7.0,,21.7,59.00
+prd_0054,BK-3.5G-FLW,Bubba Kush,,flower,Bubba Kush,3.5,,17.4,42.00
+prd_0055,BK-7G-FLW,Bubba Kush,,flower,Bubba Kush,7.0,,17.4,76.00
+prd_0056,BK-28G-FLW,Bubba Kush,,flower,Bubba Kush,28.0,,17.4,235.00
+prd_0057,LH-1G-FLW,Lemon Haze,,flower,Lemon Haze,1.0,,22.5,10.00
+prd_0058,LH-3.5G-FLW,Lemon Haze,,flower,Lemon Haze,3.5,,22.5,32.00
+prd_0059,LH-7G-FLW,Lemon Haze,,flower,Lemon Haze,7.0,,22.5,58.00
+prd_0060,AF-1G-FLW,Apple Fritter,,flower,Apple Fritter,1.0,,29.0,12.00
+prd_0061,AF-3.5G-FLW,Apple Fritter,,flower,Apple Fritter,3.5,,29.0,37.00
+prd_0062,AF-7G-FLW,Apple Fritter,,flower,Apple Fritter,7.0,,29.0,67.00
+prd_0063,CM-3.5G-FLW,Cereal Milk,,flower,Cereal Milk,3.5,,19.7,55.00
+prd_0064,B-1G-FLW,Biscotti,,flower,Biscotti,1.0,,25.3,14.00
+prd_0065,B-3.5G-FLW,Biscotti,,flower,Biscotti,3.5,,25.3,45.00
+prd_0066,SD-1G-FLW2,Sundae Driver,,flower,Sundae Driver,1.0,,16.8,15.00
+prd_0067,SD-3.5G-FLW2,Sundae Driver,,flower,Sundae Driver,3.5,,16.8,48.00
+prd_0068,SD-7G-FLW,Sundae Driver,,flower,Sundae Driver,7.0,,16.8,86.00
+prd_0069,SD-28G-FLW,Sundae Driver,,flower,Sundae Driver,28.0,,16.8,269.00
+prd_0070,SLH-1G-FLW,Super Lemon Haze,,flower,Super Lemon Haze,1.0,,28.1,13.00
+prd_0071,SLH-3.5G-FLW,Super Lemon Haze,,flower,Super Lemon Haze,3.5,,28.1,42.00
+prd_0072,C-1G-FLW,Chemdawg,,flower,Chemdawg,1.0,,24.2,15.00
+prd_0073,C-3.5G-FLW,Chemdawg,,flower,Chemdawg,3.5,,24.2,46.00
+prd_0074,C-7G-FLW,Chemdawg,,flower,Chemdawg,7.0,,24.2,83.00
+prd_0075,C-14G-FLW,Chemdawg,,flower,Chemdawg,14.0,,24.2,147.00
+prd_0076,A47-1G-FLW,AK-47,,flower,AK-47,1.0,,29.0,10.00
+prd_0077,A47-3.5G-FLW,AK-47,,flower,AK-47,3.5,,29.0,32.00
+prd_0078,A47-7G-FLW,AK-47,,flower,AK-47,7.0,,29.0,58.00
+prd_0079,A47-28G-FLW,AK-47,,flower,AK-47,28.0,,29.0,179.00
+prd_0080,T-1G-FLW2,Trainwreck,,flower,Trainwreck,1.0,,17.0,12.00
+prd_0081,T-3.5G-FLW2,Trainwreck,,flower,Trainwreck,3.5,,17.0,37.00
+prd_0082,MW-3.5G-FLW,Maui Wowie,,flower,Maui Wowie,3.5,,25.2,30.00
+prd_0083,MW-14G-FLW,Maui Wowie,,flower,Maui Wowie,14.0,,25.2,96.00
+prd_0084,MW-28G-FLW,Maui Wowie,,flower,Maui Wowie,28.0,,25.2,168.00
+prd_0085,CP-1G-FLW,Cherry Pie,,flower,Cherry Pie,1.0,,26.4,11.00
+prd_0086,CP-3.5G-FLW,Cherry Pie,,flower,Cherry Pie,3.5,,26.4,34.00
+prd_0087,CP-7G-FLW,Cherry Pie,,flower,Cherry Pie,7.0,,26.4,61.00
+prd_0088,H-1G-FLW,Headband,,flower,Headband,1.0,,28.7,10.00
+prd_0089,H-3.5G-FLW,Headband,,flower,Headband,3.5,,28.7,31.00
+prd_0090,H-7G-FLW,Headband,,flower,Headband,7.0,,28.7,56.00
+prd_0091,H-28G-FLW,Headband,,flower,Headband,28.0,,28.7,174.00
+prd_0092,AM-3.5G-FLW,Animal Mints,,flower,Animal Mints,3.5,,23.7,43.00
+prd_0093,AM-28G-FLW,Animal Mints,,flower,Animal Mints,28.0,,23.7,241.00
+prd_0094,GP-1G-FLW,Gary Payton,,flower,Gary Payton,1.0,,21.2,15.00
+prd_0095,GP-3.5G-FLW2,Gary Payton,,flower,Gary Payton,3.5,,21.2,47.00
+prd_0096,M-3.5G-FLW,Mimosa,,flower,Mimosa,3.5,,28.6,36.00
+prd_0097,M-7G-FLW,Mimosa,,flower,Mimosa,7.0,,28.6,65.00
+prd_0098,J-3.5G-FLW,Jealousy,,flower,Jealousy,3.5,,26.5,37.00
+prd_0099,J-28G-FLW,Jealousy,,flower,Jealousy,28.0,,26.5,207.00
+prd_0100,BCP-3.5G-FLW,Black Cherry Punch,,flower,Black Cherry Punch,3.5,,20.7,43.00
+prd_0101,PE-1G-PRL,Pineapple Express Pre-Roll,,preroll,Pineapple Express,1.0,,24.2,14.00
+prd_0102,AF-1G-PRL,Apple Fritter Pre-Roll,,preroll,Apple Fritter,1.0,,17.4,10.00
+prd_0103,SD-1G-PRL,Sour Diesel Pre-Roll,,preroll,Sour Diesel,1.0,,19.2,8.00
+prd_0104,SD-5PK-PRL,Sour Diesel Pre-Roll 5pk,,preroll,Sour Diesel,2.5,,19.2,35.00
+prd_0105,A47-1G-PRL,AK-47 Pre-Roll,,preroll,AK-47,1.0,,27.8,8.00
+prd_0106,Z-1G-PRL,Zkittlez Pre-Roll,,preroll,Zkittlez,1.0,,19.1,13.00
+prd_0107,WW-1G-PRL,White Widow Pre-Roll,,preroll,White Widow,1.0,,25.7,13.00
+prd_0108,C-1G-PRL,Chemdawg Pre-Roll,,preroll,Chemdawg,1.0,,24.0,10.00
+prd_0109,BK-1G-PRL,Bubba Kush Pre-Roll,,preroll,Bubba Kush,1.0,,27.0,12.00
+prd_0110,DSD-1G-PRL,Do-Si-Dos Pre-Roll,,preroll,Do-Si-Dos,1.0,,24.6,10.00
+prd_0111,B-1G-PRL,Biscotti Pre-Roll,,preroll,Biscotti,1.0,,19.9,13.00
+prd_0112,B-5PK-PRL,Biscotti Pre-Roll 5pk,,preroll,Biscotti,2.5,,19.9,38.00
+prd_0113,CM-1G-PRL,Cereal Milk Pre-Roll,,preroll,Cereal Milk,1.0,,20.5,13.00
+prd_0114,SD-1G-PRL2,Sundae Driver Pre-Roll,,preroll,Sundae Driver,1.0,,19.6,12.00
+prd_0115,SD-5PK-PRL2,Sundae Driver Pre-Roll 5pk,,preroll,Sundae Driver,2.5,,19.6,31.00
+prd_0116,OK-1G-PRL,OG Kush Pre-Roll,,preroll,OG Kush,1.0,,23.0,13.00
+prd_0117,SLH-1G-PRL,Super Lemon Haze Pre-Roll,,preroll,Super Lemon Haze,1.0,,24.1,12.00
+prd_0118,BD-1G-PRL,Blue Dream Pre-Roll,,preroll,Blue Dream,1.0,,25.6,9.00
+prd_0119,BD-5PK-PRL,Blue Dream Pre-Roll 5pk,,preroll,Blue Dream,2.5,,25.6,35.00
+prd_0120,T-1G-PRL,Tangie Pre-Roll,,preroll,Tangie,1.0,,27.4,9.00
+prd_0121,T-5PK-PRL,Tangie Pre-Roll 5pk,,preroll,Tangie,2.5,,27.4,31.00
+prd_0122,BCP-1G-PRL,Black Cherry Punch Pre-Roll,,preroll,Black Cherry Punch,1.0,,16.6,11.00
+prd_0123,H-1G-PRL,Headband Pre-Roll,,preroll,Headband,1.0,,21.5,13.00
+prd_0124,NL-1G-PRL,Northern Lights Pre-Roll,,preroll,Northern Lights,1.0,,20.6,11.00
+prd_0125,GP-1G-PRL,Granddaddy Purple Pre-Roll,,preroll,Granddaddy Purple,1.0,,16.1,14.00
+prd_0126,M-1G-PRL,Mimosa Pre-Roll,,preroll,Mimosa,1.0,,25.3,9.00
+prd_0127,SC-1G-PRL,Strawberry Cough Pre-Roll,,preroll,Strawberry Cough,1.0,,22.2,8.00
+prd_0128,GC-1G-PRL,Green Crack Pre-Roll,,preroll,Green Crack,1.0,,17.5,9.00
+prd_0129,ICC-1G-PRL,Ice Cream Cake Pre-Roll,,preroll,Ice Cream Cake,1.0,,27.9,12.00
+prd_0130,MW-1G-PRL,Maui Wowie Pre-Roll,,preroll,Maui Wowie,1.0,,21.3,14.00
+prd_0131,AM-05G-VAP,Animal Mints Cart,,vape,Animal Mints,0.5,,90.7,27.00
+prd_0132,AM-1G-VAP,Animal Mints Cart,,vape,Animal Mints,1.0,,90.7,62.00
+prd_0133,SLH-05G-VAP,Super Lemon Haze Cart,,vape,Super Lemon Haze,0.5,,82.6,38.00
+prd_0134,NL-05G-VAP,Northern Lights Cart,,vape,Northern Lights,0.5,,85.0,31.00
+prd_0135,NL-1G-VAP,Northern Lights Cart,,vape,Northern Lights,1.0,,85.0,64.00
+prd_0136,A47-05G-VAP,AK-47 Cart,,vape,AK-47,0.5,,88.3,37.00
+prd_0137,J-05G-VAP,Jealousy Cart,,vape,Jealousy,0.5,,83.6,37.00
+prd_0138,ICC-05G-VAP,Ice Cream Cake Cart,,vape,Ice Cream Cake,0.5,,85.0,32.00
+prd_0139,ICC-1G-VAP,Ice Cream Cake Cart,,vape,Ice Cream Cake,1.0,,85.0,55.00
+prd_0140,R-05G-VAP,Runtz Cart,,vape,Runtz,0.5,,84.0,37.00
+prd_0141,PP-05G-VAP,Purple Punch Cart,,vape,Purple Punch,0.5,,91.0,25.00
+prd_0142,T-05G-VAP,Trainwreck Cart,,vape,Trainwreck,0.5,,88.0,27.00
+prd_0143,T-1G-VAP,Trainwreck Cart,,vape,Trainwreck,1.0,,88.0,54.00
+prd_0144,SC-05G-VAP,Strawberry Cough Cart,,vape,Strawberry Cough,0.5,,83.1,35.00
+prd_0145,SC-1G-VAP,Strawberry Cough Cart,,vape,Strawberry Cough,1.0,,83.1,64.00
+prd_0146,OK-05G-VAP,OG Kush Cart,,vape,OG Kush,0.5,,83.3,38.00
+prd_0147,OK-1G-VAP,OG Kush Cart,,vape,OG Kush,1.0,,83.3,40.00
+prd_0148,GP-05G-VAP,Granddaddy Purple Cart,,vape,Granddaddy Purple,0.5,,80.6,36.00
+prd_0149,GP-1G-VAP,Granddaddy Purple Cart,,vape,Granddaddy Purple,1.0,,80.6,60.00
+prd_0150,Z-05G-VAP,Zkittlez Cart,,vape,Zkittlez,0.5,,80.4,32.00
+prd_0151,Z-1G-VAP,Zkittlez Cart,,vape,Zkittlez,1.0,,80.4,44.00
+prd_0152,SD-05G-VAP,Sour Diesel Cart,,vape,Sour Diesel,0.5,,85.7,28.00
+prd_0153,SD-1G-VAP,Sour Diesel Cart,,vape,Sour Diesel,1.0,,85.7,62.00
+prd_0154,BK-05G-VAP,Bubba Kush Cart,,vape,Bubba Kush,0.5,,84.4,28.00
+prd_0155,BK-1G-VAP,Bubba Kush Cart,,vape,Bubba Kush,1.0,,84.4,49.00
+prd_0156,JH-05G-VAP,Jack Herer Cart,,vape,Jack Herer,0.5,,80.3,34.00
+prd_0157,C-05G-VAP,Chemdawg Cart,,vape,Chemdawg,0.5,,84.5,31.00
+prd_0158,BCP-05G-VAP,Black Cherry Punch Cart,,vape,Black Cherry Punch,0.5,,87.5,28.00
+prd_0159,BCP-1G-VAP,Black Cherry Punch Cart,,vape,Black Cherry Punch,1.0,,87.5,61.00
+prd_0160,M-05G-VAP,Mimosa Cart,,vape,Mimosa,0.5,,81.5,26.00
+prd_0161,M-1G-VAP,Mimosa Cart,,vape,Mimosa,1.0,,81.5,51.00
+prd_0162,T-05G-VAP2,Tangie Cart,,vape,Tangie,0.5,,87.8,25.00
+prd_0163,SB-MG-100-EDB,Sunny Bites Mango Gummies,Sunny Bites,edible,,,100,,17.00
+prd_0164,SB-BG-100-EDB,Sunny Bites Blackberry Gummies,Sunny Bites,edible,,,100,,23.00
+prd_0165,SB-WG-100-EDB,Sunny Bites Watermelon Gummies,Sunny Bites,edible,,,100,,19.00
+prd_0166,SB-SAG-100-EDB,Sunny Bites Sour Apple Gummies,Sunny Bites,edible,,,100,,23.00
+prd_0167,SB-MCB-100-EDB,Sunny Bites Milk Chocolate Bar,Sunny Bites,edible,,,100,,24.00
+prd_0168,SB-MCB-100-EDB2,Sunny Bites Mint Chocolate Bar,Sunny Bites,edible,,,100,,18.00
+prd_0169,SB-PM-100-EDB,Sunny Bites Peppermint Mints,Sunny Bites,edible,,,100,,19.00
+prd_0170,H&H-WG-100-EDB,Hearth & Hemp Watermelon Gummies,Hearth & Hemp,edible,,,100,,20.00
+prd_0171,H&H-BG-100-EDB,Hearth & Hemp Blackberry Gummies,Hearth & Hemp,edible,,,100,,20.00
+prd_0172,H&H-SAG-100-EDB,Hearth & Hemp Sour Apple Gummies,Hearth & Hemp,edible,,,100,,18.00
+prd_0173,H&H-PG-100-EDB,Hearth & Hemp Peach Gummies,Hearth & Hemp,edible,,,100,,19.00
+prd_0174,H&H-MCB-100-EDB,Hearth & Hemp Mint Chocolate Bar,Hearth & Hemp,edible,,,100,,23.00
+prd_0175,H&H-MCB-100-EDB2,Hearth & Hemp Milk Chocolate Bar,Hearth & Hemp,edible,,,100,,18.00
+prd_0176,H&H-CM-100-EDB,Hearth & Hemp Cinnamon Mints,Hearth & Hemp,edible,,,100,,22.00
+prd_0177,W-WG-100-EDB,Wildcraft Watermelon Gummies,Wildcraft,edible,,,100,,22.00
+prd_0178,W-BG-100-EDB,Wildcraft Blackberry Gummies,Wildcraft,edible,,,100,,16.00
+prd_0179,W-SAG-100-EDB,Wildcraft Sour Apple Gummies,Wildcraft,edible,,,100,,21.00
+prd_0180,W-PG-100-EDB,Wildcraft Peach Gummies,Wildcraft,edible,,,100,,19.00
+prd_0181,W-MCB-100-EDB,Wildcraft Milk Chocolate Bar,Wildcraft,edible,,,100,,23.00
+prd_0182,W-MCB-100-EDB2,Wildcraft Mint Chocolate Bar,Wildcraft,edible,,,100,,21.00
+prd_0183,W-CM-100-EDB,Wildcraft Cinnamon Mints,Wildcraft,edible,,,100,,20.00
+prd_0184,M-SAG-100-EDB,Moonbeam Sour Apple Gummies,Moonbeam,edible,,,100,,16.00
+prd_0185,M-PG-100-EDB,Moonbeam Peach Gummies,Moonbeam,edible,,,100,,20.00
+prd_0186,M-WG-100-EDB,Moonbeam Watermelon Gummies,Moonbeam,edible,,,100,,23.00
+prd_0187,M-MG-100-EDB,Moonbeam Mango Gummies,Moonbeam,edible,,,100,,17.00
+prd_0188,M-MCB-100-EDB,Moonbeam Mint Chocolate Bar,Moonbeam,edible,,,100,,19.00
+prd_0189,M-MCB-100-EDB2,Moonbeam Milk Chocolate Bar,Moonbeam,edible,,,100,,23.00
+prd_0190,M-PM-100-EDB,Moonbeam Peppermint Mints,Moonbeam,edible,,,100,,18.00
+prd_0191,LH-B-1G-CON,Lemon Haze Budder,,concentrate,Lemon Haze,1.0,,74.6,60.00
+prd_0192,GC-LR-1G-CON,Green Crack Live Resin,,concentrate,Green Crack,1.0,,83.8,46.00
+prd_0193,DSD-LR-1G-CON,Do-Si-Dos Live Resin,,concentrate,Do-Si-Dos,1.0,,74.8,55.00
+prd_0194,BD-LR-1G-CON,Blue Dream Live Resin,,concentrate,Blue Dream,1.0,,68.0,39.00
+prd_0195,H-B-1G-CON,Headband Budder,,concentrate,Headband,1.0,,84.9,35.00
+prd_0196,GP-LR-1G-CON,Granddaddy Purple Live Rosin,,concentrate,Granddaddy Purple,1.0,,76.9,68.00
+prd_0197,PP-LR-1G-CON,Purple Punch Live Rosin,,concentrate,Purple Punch,1.0,,83.2,58.00
+prd_0198,SD-LR-1G-CON,Sour Diesel Live Rosin,,concentrate,Sour Diesel,1.0,,76.4,49.00
+prd_0199,WC-LR-1G-CON,Wedding Cake Live Resin,,concentrate,Wedding Cake,1.0,,77.5,43.00
+prd_0200,CP-LR-1G-CON,Cherry Pie Live Resin,,concentrate,Cherry Pie,1.0,,69.8,40.00
+prd_0201,JH-S-1G-CON,Jack Herer Shatter,,concentrate,Jack Herer,1.0,,73.2,30.00
+prd_0202,BK-LR-1G-CON,Bubba Kush Live Rosin,,concentrate,Bubba Kush,1.0,,65.7,48.00
+prd_0203,G-B-1G-CON,Gelato Budder,,concentrate,Gelato,1.0,,66.4,59.00
+prd_0204,SC-B-1G-CON,Strawberry Cough Budder,,concentrate,Strawberry Cough,1.0,,76.8,70.00
+prd_0205,AF-S-1G-CON,Apple Fritter Shatter,,concentrate,Apple Fritter,1.0,,67.3,57.00
+prd_0206,R-S-1G-CON,Runtz Shatter,,concentrate,Runtz,1.0,,81.5,47.00
+prd_0207,T-S-1G-CON,Trainwreck Shatter,,concentrate,Trainwreck,1.0,,76.9,49.00
+prd_0208,GP-B-1G-CON,Gary Payton Budder,,concentrate,Gary Payton,1.0,,67.5,58.00
