@@ -1,6 +1,7 @@
 """LeafLedger: nested JSON order documents, paged API extracts.
 
-Output: <out>/leafledger/orders/extract_date=YYYY-MM-DD/page_NNNN.json
+Output: <out>/leafledger/api_pages/extract_date=YYYY-MM-DD/page_NNNN.json
+(raw API responses; load.adapters.leafledger_unpage turns them into order lines)
 
 Each extract date holds every order whose `updated_at` (UTC) falls on that
 day, so an order that is later voided or refunded is re-sent in full with a
@@ -121,7 +122,7 @@ def write(sales: list[Sale], out_dir: Path) -> list[Path]:
             path = (
                 out_dir
                 / VENDOR
-                / "orders"
+                / "api_pages"
                 / f"extract_date={day}"
                 / f"page_{n:04d}.json"
             )

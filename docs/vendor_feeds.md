@@ -117,11 +117,21 @@ SCD2 via dbt snapshot, tax back-out, unit-of-measure normalization.
 
 ## Raw landing (Snowflake `RAW` schema)
 
-| Table | Shape |
-|---|---|
-| `leafledger_orders` | `raw VARIANT`, `_loaded_at`, `_source_page` |
-| `greentill_sales_lines` | all `VARCHAR` columns, `_file_name`, `_loaded_at` |
-| `canopy_tickets`, `canopy_ticket_lines`, `canopy_customers`, `canopy_products` | `raw VARIANT`, `_file_name`, `_loaded_at` |
+Vendor adapters (`load/adapters.py`) first reshape deliveries to record grain without
+parsing: LeafLedger API pages (`leafledger/api_pages/`) are unwrapped to one order per
+JSON line (`leafledger/orders/…/orders.jsonl`). Files are then `PUT` to internal stage `RAW.VENDOR_LANDING` (same folder layout as
+`data/raw/`, gzip-compressed) and `COPY`'d into tables kept exactly as received.
+Load: `uv run python -m dispensary_pos_analytics.load [--vendor X] [--full-refresh]`.
+
+| Table | Grain | Shape |
+|---|---|---|
+| `leafledger_orders` | one row per order version (re-sent on void/refund) | `raw VARIANT` (the order document) + `_api_page` |
+| `greentill_sales_lines` | one row per CSV line, duplicates across snapshots kept | all `VARCHAR` (CSV header names), blanks/spaces preserved |
+| `canopy_products`, `canopy_customers`, `canopy_tickets`, `canopy_ticket_lines` | one row per CDC record | `raw VARIANT` |
+
+Every table also has `_file_name`, `_file_row_number`, `_file_last_modified`,
+`_loaded_at`. Re-runs load only new files (PUT skips staged names, COPY skips
+loaded files); use `--full-refresh` after regenerating with different settings.
 
 ## Decisions
 
