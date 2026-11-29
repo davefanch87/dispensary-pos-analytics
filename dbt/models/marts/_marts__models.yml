@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  # Core star schema -----------------------------------------------------------
+  - name: dim_stores
+    description: One row per store, with its market and POS vendor.
+    columns:
+      - name: store_id
+        data_tests: [unique, not_null]
+
+  - name: dim_products
+    description: >
+      Master catalog products, plus how many different names the POS vendors
+      use for each (vendor_name_variants) and how many vendors sell it.
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+
+  - name: dim_dates
+    description: >
+      One row per day covered by sales: weekday, weekend flag, cannabis
+      holidays / traffic spikes, and the weekday category deal.
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+
+  - name: dim_customers
+    description: >
+      One row per resolved customer (a person across all POS vendors).
+      Behaviour only; no names or contact details. Segment as of the last day
+      in the data: new (first purchase < 90 days ago), lapsed (no purchase in
+      90 days), active.
+    columns:
+      - name: customer_key
+        data_tests: [unique, not_null]
+      - name: customer_segment
+        data_tests:
+          - accepted_values: {arguments: {values: [new, active, lapsed]}}
+      - name: is_cross_vendor
+        description: Shopped at stores on more than one POS vendor.
+
+  - name: fct_sales
+    description: >
+      One row per sale across all vendors. Pre-tax amounts. revenue_amount is
+      net_amount for completed sales and 0 for voided or refunded ones.
+    columns:
+      - name: sale_key
+        data_tests: [unique, not_null]
+      - name: store_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_stores'), field: store_id}}
+      - name: business_date
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_dates'), field: date_day}}
+      - name: customer_key
+        description: Null for walk-ins.
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_customers'), field: customer_key}
+              config: {where: "sale_status <> 'voided'"}
+
+  - name: fct_sale_lines
+    description: >
+      One row per sale line with the sale's store, date, customer and status
+      copied on. Use fct_sales for sale totals (line amounts can be a cent off
+      after discount allocation).
+    columns:
+      - name: sale_line_key
+        data_tests: [unique, not_null]
+      - name: sale_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('fct_sales'), field: sale_key}}
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_products'), field: product_id}}
+
+  # Analysis marts -------------------------------------------------------------
+  - name: mart_product_pricing
+    description: >
+      Shelf vs realized price for each product by market and month, compared
+      with catalog list price. Completed sales only.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [month_start, market, product_id]
+
+  - name: mart_store_daily_sales
+    description: >
+      Orders, revenue, AOV, units, discount rate, customers, voids and refunds
+      per store per day, with calendar attributes.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [store_id, business_date]
+
+  - name: mart_customer_cohorts
+    description: >
+      Monthly retention by first-purchase cohort across all vendors. The first
+      cohort includes customers who predate the data, so it reads high.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [cohort_month, months_since_first]
