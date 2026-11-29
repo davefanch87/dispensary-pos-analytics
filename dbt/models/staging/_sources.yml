@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Vendor POS feeds landed as received by the Python loader
+      (src/dispensary_pos_analytics/load). JSON feeds are VARIANT, the
+      GreenTill CSV is all VARCHAR. Every table carries file lineage columns.
+    database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+    schema: RAW
+    loaded_at_field: _loaded_at
+    tables:
+      - name: leafledger_orders
+        description: >
+          One row per order *version*. An order is re-sent with a newer
+          updated_at when it is voided or refunded.
+      - name: greentill_sales_lines
+        description: >
+          One row per CSV line. Each nightly file re-exports the trailing 7
+          days, so the same line appears in up to 7 files. receipt_no is only
+          unique within store_code.
+      - name: canopy_products
+        description: CDC log (I/U/D) of the product master.
+      - name: canopy_customers
+        description: CDC log of customers; attribute changes arrive as U rows.
+      - name: canopy_tickets
+        description: CDC log of tickets; voids are D rows, refunds are U rows.
+      - name: canopy_ticket_lines
+        description: CDC log of ticket lines; voided tickets' lines get D rows.

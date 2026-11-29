@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: stg_canopy__tickets
+    description: >
+      Current state of each Canopy ticket (CDC applied: latest _seq wins).
+      Voided tickets are kept with is_voided = true. Amounts are tax-inclusive
+      and rounded per line after tax, so totals drift up to a few cents per
+      ticket from a tax-exclusive calculation.
+    columns:
+      - name: ticket_id
+        data_tests: [unique, not_null]
+      - name: store_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stores'), field: store_id}}
+      - name: customer_id
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_canopy__customers'), field: customer_id}}
+      - name: ticket_status
+        data_tests:
+          - accepted_values: {arguments: {values: [completed, voided, refunded]}}
+      - name: closed_at_utc
+        data_tests: [not_null]
+
+  - name: stg_canopy__ticket_lines
+    description: Current state of each ticket line; tax-inclusive line totals.
+    columns:
+      - name: line_id
+        data_tests: [unique, not_null]
+      - name: ticket_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_canopy__tickets'), field: ticket_id}}
+      - name: product_id
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_canopy__products'), field: product_id}}
+
+  - name: stg_canopy__customers
+    description: Current state of each Canopy customer.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: email
+        description: Lower-cased and trimmed.
+
+  - name: stg_canopy__products
+    description: Canopy product master with weight normalized to grams.
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+      - name: category
+        data_tests:
+          - accepted_values: {arguments: {values: [flower, preroll, vape, edible, concentrate]}}
+      - name: uom
+        data_tests:
+          - accepted_values: {arguments: {values: [g, mg, oz]}}

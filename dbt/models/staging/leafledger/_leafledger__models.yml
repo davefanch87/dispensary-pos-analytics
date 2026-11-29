@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_leafledger__orders
+    description: >
+      One row per LeafLedger order, at its latest version (voids and refunds
+      arrive as re-sent documents). Amounts in dollars, timestamps in UTC.
+      Taxes are tax-exclusive and itemized.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: store_id
+        description: Canonical store id from the stores seed.
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stores'), field: store_id}}
+      - name: order_status
+        data_tests:
+          - accepted_values: {arguments: {values: [completed, voided, refunded]}}
+      - name: created_at_utc
+        data_tests: [not_null]
+      - name: customer_phone
+        description: 10-digit US phone (from E.164). Null for walk-ins.
+      - name: version_count
+        description: How many versions of the order were received.
+
+  - name: stg_leafledger__order_lines
+    description: >
+      One row per line item on the latest version of each order. Order-level
+      promos are already spread across lines by LeafLedger (code in
+      discount_codes).
+    columns:
+      - name: order_line_id
+        data_tests: [unique, not_null]
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_leafledger__orders'), field: order_id}}
+      - name: category
+        data_tests:
+          - accepted_values: {arguments: {values: [flower, preroll, vape, edible, concentrate]}}
+      - name: sku
+        description: Nullable; some products were set up without a SKU.
+      - name: quantity
+        data_tests: [not_null]

@@ -26,3 +26,17 @@ models:
       +schema: marts
       +materialized: table
 
+seeds:
+  cannabis_analytics:
+    +schema: seeds
+    product_catalog:
+      +column_types:
+        sku: varchar
+        weight_g: number(6, 2)
+        thc_mg: number(6, 0)
+        thc_pct: number(5, 1)
+        list_price: number(10, 2)
+    market_tax_rates:
+      +column_types:
+        rate: number(6, 4)
+
