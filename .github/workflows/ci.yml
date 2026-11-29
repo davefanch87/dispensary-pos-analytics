@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      # Placeholders only: `dbt parse` loads the profile but never connects to
+      # Snowflake, so no credentials are needed in CI.
+      SNOWFLAKE_ACCOUNT: ci-placeholder
+      SNOWFLAKE_USER: ci
+      SNOWFLAKE_ROLE: ci
+      SNOWFLAKE_WAREHOUSE: ci
+      SNOWFLAKE_DATABASE: CANNABIS_ANALYTICS
+      SNOWFLAKE_PRIVATE_KEY_PATH: /dev/null
+      DBT_PROFILES_DIR: dbt
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Lint and format check
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Python tests
+        run: uv run pytest -q
+
+      - name: dbt parse (validate models, tests, contracts)
+        run: |
+          uv run dbt deps --project-dir dbt
+          uv run dbt parse --project-dir dbt

@@ -1,7 +1,7 @@
 [project]
 name = "dispensary-pos-analytics"
 version = "0.1.0"
-description = "Add your description here"
+description = "End-to-end pipeline unifying multi-vendor dispensary POS data into customer and market analytics with Python, Snowflake, dbt, and Prefect."
 readme = "README.md"
 authors = [
     { name = "Dave Fanciullacci", email = "davefanciullacci@gmail.com" }
@@ -12,14 +12,10 @@ dependencies = [
     "dbt-core>=1.12.7",
     "dbt-snowflake>=1.12.5",
     "faker>=40.63.0",
-    "pandas>=3.1.1",
     "prefect>=3.9.5",
     "python-dotenv>=1.2.4",
     "snowflake-connector-python>=5.2.0",
 ]
-
-[project.scripts]
-dispensary-pos-analytics = "dispensary_pos_analytics:main"
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
@@ -27,8 +23,6 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
-    "sqlfluff>=4.5.0",
 ]
