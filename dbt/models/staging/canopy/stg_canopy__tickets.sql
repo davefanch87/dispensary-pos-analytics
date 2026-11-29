@@ -4,17 +4,10 @@
 
 with tickets as (
     {{ cdc_current_state(source('raw', 'canopy_tickets'), 'ticket_id') }}
-),
-
-stores as (
-    select store_id, vendor_store_code
-    from {{ ref('stores') }}
-    where vendor = 'canopy'
 )
 
 select
     tickets.raw:ticket_id::number as ticket_id,
-    stores.store_id,
     tickets.raw:location_id::string as vendor_store_code,
     tickets.raw:customer_id::number as customer_id,
     case
@@ -34,4 +27,3 @@ select
     tickets.raw:_seq::number as last_change_seq,
     tickets._file_name
 from tickets
-left join stores on stores.vendor_store_code = tickets.raw:location_id::string

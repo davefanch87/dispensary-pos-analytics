@@ -1,0 +1,157 @@
+version: 2
+
+# Every vendor conform model must produce exactly these columns and types.
+# Defined once (YAML anchors) and enforced with dbt model contracts, so a
+# vendor model that drifts fails the build instead of corrupting the union.
+
+anchors:
+  - &sale_columns
+      - name: sale_key
+        data_type: varchar
+        description: "vendor:vendor_sale_id"
+        data_tests: [unique, not_null]
+      - name: vendor
+        data_type: varchar
+      - name: vendor_sale_id
+        data_type: varchar
+        description: The vendor's own order / receipt / ticket id.
+      - name: store_id
+        data_type: varchar
+        data_tests: [not_null]
+      - name: market
+        data_type: varchar
+      - name: sold_at_utc
+        data_type: timestamp_ntz
+      - name: business_date
+        data_type: date
+        description: Sale date in the store's local timezone.
+        data_tests: [not_null]
+      - name: sale_status
+        data_type: varchar
+        data_tests:
+          - accepted_values: {arguments: {values: [completed, voided, refunded]}}
+      - name: voided_at_utc
+        data_type: timestamp_ntz
+      - name: refunded_at_utc
+        data_type: timestamp_ntz
+      - name: customer_record_key
+        data_type: varchar
+        description: Vendor customer record (see int_customers__identity_map); null for walk-ins.
+      - name: gross_amount
+        data_type: number(12, 2)
+        description: Pre-tax, before discounts.
+      - name: line_discount_amount
+        data_type: number(12, 2)
+      - name: order_discount_amount
+        data_type: number(12, 2)
+      - name: discount_amount
+        data_type: number(12, 2)
+      - name: net_amount
+        data_type: number(12, 2)
+        description: Pre-tax revenue after all discounts (gross - discount).
+        data_tests: [not_null]
+      - name: tax_amount
+        data_type: number(12, 2)
+      - name: total_amount
+        data_type: number(12, 2)
+        description: net + tax.
+      - name: payment_method
+        data_type: varchar
+      - name: line_count
+        data_type: number(38, 0)
+
+  - &sale_line_columns
+      - name: sale_line_key
+        data_type: varchar
+        data_tests: [unique, not_null]
+      - name: sale_key
+        data_type: varchar
+        data_tests: [not_null]
+      - name: line_number
+        data_type: number(38, 0)
+      - name: vendor
+        data_type: varchar
+      - name: vendor_product_key
+        data_type: varchar
+        description: Vendor's product id (LeafLedger, Canopy) or typed name (GreenTill).
+      - name: vendor_product_name
+        data_type: varchar
+      - name: category
+        data_type: varchar
+        data_tests:
+          - accepted_values: {arguments: {values: [flower, preroll, vape, edible, concentrate]}}
+      - name: quantity
+        data_type: number(38, 0)
+      - name: unit_price
+        data_type: number(12, 2)
+      - name: gross_amount
+        data_type: number(12, 2)
+      - name: line_discount_amount
+        data_type: number(12, 2)
+      - name: allocated_order_discount_amount
+        data_type: number(12, 2)
+        description: Share of the sale's order-level discount, by line amount.
+      - name: net_amount
+        data_type: number(12, 2)
+        description: >
+          Pre-tax line revenue after line and allocated order discounts. Cent
+          rounding can leave a sale's lines 1 cent off int_sales.net_amount.
+
+models:
+  # Per-vendor conform models ------------------------------------------------
+  - name: int_leafledger__sales
+    description: LeafLedger orders in the shared sales shape.
+    config: {contract: {enforced: true}}
+    columns: *sale_columns
+  - name: int_greentill__sales
+    description: >
+      GreenTill receipts in the shared sales shape; returns folded into the
+      original receipt as refunds.
+    config: {contract: {enforced: true}}
+    columns: *sale_columns
+  - name: int_canopy__sales
+    description: Canopy tickets in the shared sales shape; tax backed out.
+    config: {contract: {enforced: true}}
+    columns: *sale_columns
+
+  - name: int_leafledger__sale_lines
+    config: {contract: {enforced: true}}
+    columns: *sale_line_columns
+  - name: int_greentill__sale_lines
+    config: {contract: {enforced: true}}
+    columns: *sale_line_columns
+  - name: int_canopy__sale_lines
+    config: {contract: {enforced: true}}
+    columns: *sale_line_columns
+
+  # Unions ---------------------------------------------------------------------
+  - name: int_sales
+    description: >
+      One row per sale across all vendors (union of the per-vendor conform
+      models) plus resolved customer_key. Pre-tax amounts;
+      gross - discount = net; net + tax = total.
+    columns:
+      - name: sale_key
+        data_tests: [unique, not_null]
+      - name: store_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('int_stores'), field: store_id}}
+      - name: customer_key
+        description: Resolved person (int_customers__identity_map); null for walk-ins.
+
+  - name: int_sale_lines
+    description: >
+      One row per sale line across all vendors (union of the per-vendor
+      conform models) mapped to the master catalog.
+    columns:
+      - name: sale_line_key
+        data_tests: [unique, not_null]
+      - name: sale_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('int_sales'), field: sale_key}}
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('product_catalog'), field: product_id}}

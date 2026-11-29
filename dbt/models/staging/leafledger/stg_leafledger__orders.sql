@@ -22,17 +22,10 @@ payments as (
     from orders,
         lateral flatten(input => orders.raw:payments) as p
     group by 1
-),
-
-stores as (
-    select store_id, vendor_store_code
-    from {{ ref('stores') }}
-    where vendor = 'leafledger'
 )
 
 select
     orders.raw:order_id::string as order_id,
-    stores.store_id,
     orders.raw:store_id::string as vendor_store_code,
     orders.raw:status::string as order_status,
     {{ iso_to_utc('orders.raw:created_at') }} as created_at_utc,
@@ -57,4 +50,3 @@ select
 from orders
 left join taxes on taxes.order_id = orders.raw:order_id::string
 left join payments on payments.order_id = orders.raw:order_id::string
-left join stores on stores.vendor_store_code = orders.raw:store_id::string

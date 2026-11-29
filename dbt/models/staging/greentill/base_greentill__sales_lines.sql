@@ -6,6 +6,8 @@
       1. numbers lines within a receipt (files keep a receipt's lines in order),
       2. keeps one copy of each (store, receipt, line) from the newest snapshot,
       3. flags receipts that silently vanished from later snapshots (= voided).
+    Times stay store-local here; conversion to UTC needs the store registry and
+    happens in int_greentill__sales.
     Materialized as a table: ~7.3M raw rows collapse to ~1M lines, and both
     receipt- and line-level staging models read from it.
 */
@@ -44,27 +46,17 @@ store_snapshots as (
     group by 1
 ),
 
-stores as (
-    select store_id, vendor_store_code, timezone
-    from {{ ref('stores') }}
-    where vendor = 'greentill'
-),
-
 parsed as (
     select
         deduped.*,
-        stores.store_id,
-        stores.timezone,
         to_timestamp_ntz(deduped.sold_at, 'MM/DD/YYYY HH12:MI AM') as sold_at_local,
         store_snapshots.latest_snapshot_date
     from deduped
-    left join stores on stores.vendor_store_code = deduped.store_code
     left join store_snapshots on store_snapshots.store_code = deduped.store_code
 )
 
 select
     *,
-    convert_timezone(timezone, 'UTC', sold_at_local) as sold_at_utc,
     -- Still inside the 7-day window of a later snapshot, yet missing from it.
     last_seen_snapshot_date < least(latest_snapshot_date, dateadd(day, 6, sold_at_local::date))
         as is_voided

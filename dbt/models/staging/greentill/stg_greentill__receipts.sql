@@ -21,10 +21,8 @@ select
         as orig_receipt_id,
     orig_receipt_no <> '' as is_return,
     is_voided,
-    store_id,
     store_code as vendor_store_code,
     sold_at_local,
-    sold_at_utc,
     sold_at_local::date as business_date,
 
     nullif(trim(split_part(customer_name, ' ', 1)), '') as customer_first_name,

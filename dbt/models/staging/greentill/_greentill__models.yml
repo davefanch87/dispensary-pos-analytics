@@ -19,14 +19,16 @@ models:
       - name: receipt_id
         description: "store_code:receipt_no (receipt_no alone repeats across stores)."
         data_tests: [unique, not_null]
-      - name: store_id
+      - name: vendor_store_code
+        description: Vendor's store code; mapped to store_id in the intermediate layer.
         data_tests:
           - not_null
-          - relationships: {arguments: {to: ref('stores'), field: store_id}}
+          - relationships: {arguments: {to: ref('stores'), field: vendor_store_code}}
       - name: orig_receipt_id
         data_tests:
           - relationships: {arguments: {to: ref('stg_greentill__receipts'), field: receipt_id}}
-      - name: sold_at_utc
+      - name: sold_at_local
+        description: Store-local time as printed on the receipt (no zone).
         data_tests: [not_null]
       - name: order_total
         data_tests: [not_null]
