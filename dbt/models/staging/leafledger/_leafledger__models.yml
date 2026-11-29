@@ -9,11 +9,11 @@ models:
     columns:
       - name: order_id
         data_tests: [unique, not_null]
-      - name: store_id
-        description: Canonical store id from the stores seed.
+      - name: vendor_store_code
+        description: Vendor's store code; mapped to store_id in the intermediate layer.
         data_tests:
           - not_null
-          - relationships: {arguments: {to: ref('stores'), field: store_id}}
+          - relationships: {arguments: {to: ref('stores'), field: vendor_store_code}}
       - name: order_status
         data_tests:
           - accepted_values: {arguments: {values: [completed, voided, refunded]}}

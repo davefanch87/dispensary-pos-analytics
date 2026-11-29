@@ -10,10 +10,11 @@ models:
     columns:
       - name: ticket_id
         data_tests: [unique, not_null]
-      - name: store_id
+      - name: vendor_store_code
+        description: Vendor's store code; mapped to store_id in the intermediate layer.
         data_tests:
           - not_null
-          - relationships: {arguments: {to: ref('stores'), field: store_id}}
+          - relationships: {arguments: {to: ref('stores'), field: vendor_store_code}}
       - name: customer_id
         data_tests:
           - relationships: {arguments: {to: ref('stg_canopy__customers'), field: customer_id}}
