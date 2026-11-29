@@ -90,9 +90,16 @@ The analysis marts surface the patterns built into the data. For example, shelf 
 - **No personal data in the marts.** Customer analytics use a resolved `customer_key`; names, phones, and emails stay in the internal layers.
 - **Known limits are documented.** For example, exact matching can't link a customer whose only shared detail changed between vendors (8 people), and two different people with the same name and birth date were merged (1 pair).
 
-### Running in production
+### From simulation to production
 
-Locally, Prefect runs as a self-hosted server and `serve()` keeps a daily schedule. In production I'd use Prefect Cloud for scheduling, history, and alerts; package the pipeline as a Docker image built in CI; run it on a serverless work pool (e.g. AWS ECS or Google Cloud Run); and keep the Snowflake key in a secrets manager instead of `.env`.
+Today each run rebuilds the warehouse from a full year of files. Real vendor feeds arrive a little at a time and keep revising the past, so production would keep the same shape but change a few things:
+
+- **Files land continuously.** The loader already picks up only new files. In production, vendor files would land in cloud storage and Snowpipe would ingest them as they arrive, with the pipeline running on each drop instead of once a day.
+- **Incremental dbt models.** Everything currently rebuilds in full (about a minute at 1.7M sales). As history grows, the large tables (GreenTill deduplication, sales, sale lines, and the facts) would become incremental models that merge only recent data. They'd use a lookback window, because vendors change past records: LeafLedger re-sends voided and refunded orders, Canopy sends late updates and deletes, and GreenTill re-exports the last 7 days.
+- **Late-feed detection.** dbt source freshness checks on each RAW table would flag a vendor whose feed stops arriving.
+- **Customer history.** A dbt snapshot would keep every version of each customer's details, not just the current one.
+- **Customer matching stays a full rebuild.** One new record can link two existing customers into one, so matching is recomputed rather than patched. At much larger scale it would run on its own, less frequent schedule.
+- **Scaling to more vendors and stores.** A new POS vendor means an adapter, a staging folder, and one conform model added to the union. Large tables would be clustered by business date, and the warehouse sized up only for heavy rebuilds.
 
 ## Run it yourself
 
