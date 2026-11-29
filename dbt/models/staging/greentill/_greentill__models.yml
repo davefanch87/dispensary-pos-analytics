@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: base_greentill__sales_lines
+    description: >
+      De-duplicated GreenTill lines (one copy per store/receipt/line, from the
+      newest snapshot) with void detection. Internal building block for the
+      two staging models below.
+
+  - name: stg_greentill__receipts
+    description: >
+      One row per GreenTill receipt. Returns are separate receipts with
+      negative amounts pointing at orig_receipt_id. Voids are inferred: a
+      receipt that disappears from a later snapshot still covering its date.
+      In practice GreenTill voids happen minutes after the sale, before the
+      nightly export, so they never appear at all: revenue is correct but
+      GreenTill's void rate is not observable from this feed.
+    columns:
+      - name: receipt_id
+        description: "store_code:receipt_no (receipt_no alone repeats across stores)."
+        data_tests: [unique, not_null]
+      - name: store_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stores'), field: store_id}}
+      - name: orig_receipt_id
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_greentill__receipts'), field: receipt_id}}
+      - name: sold_at_utc
+        data_tests: [not_null]
+      - name: order_total
+        data_tests: [not_null]
+      - name: customer_phone
+        description: 10 digits regardless of how it was typed. Null for walk-ins.
+      - name: customer_email
+        description: Lower-cased and trimmed.
+
+  - name: stg_greentill__receipt_lines
+    description: One row per receipt line; product names as typed in the POS.
+    columns:
+      - name: receipt_line_id
+        data_tests: [unique, not_null]
+      - name: receipt_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_greentill__receipts'), field: receipt_id}}
+      - name: category
+        data_tests:
+          - accepted_values: {arguments: {values: [flower, preroll, vape, edible, concentrate]}}
+      - name: quantity
+        data_tests: [not_null]
+      - name: unit_price
+        data_tests: [not_null]
