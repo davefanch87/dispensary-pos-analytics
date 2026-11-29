@@ -82,6 +82,24 @@ The simulated year covers 14 stores in Colorado, Michigan, and Illinois: about 1
 
 The analysis marts surface the patterns built into the data. For example, shelf prices run at 0.75× list in Michigan, 0.85× in Colorado, and 1.25× in Illinois, and 4/20 is the busiest day of the year.
 
+### What the data shows: customers
+
+All three views depend on recognizing the same person across POS systems. Without customer matching, the 115,795 people would appear as 137,525 separate "customers" (a 19% overcount), and each would look less loyal and less valuable than they are.
+
+**Retention.** About half of new customers come back the month after their first purchase, and the curve flattens around 40%. Customers who later lapse were already visiting less often: a median of 13 days between visits, against 9 for customers who stay active.
+
+<img src="docs/images/customer_retention.svg" alt="Retention curves for the Dec 2025, Mar 2026 and Jun 2026 cohorts: each drops to about 45-49% after one month, then flattens near 36-41%." width="760">
+
+**Cross-vendor customers.** People who shop at stores on more than one POS system are 18% of customers but 27% of customer revenue, with $1,434 average lifetime revenue against $811 (1.8×). Only matching across vendors makes this group visible. Part of the gap is built into the simulation, since shoppers with a second store simply have more places to visit.
+
+<img src="docs/images/cross_vendor_customers.svg" alt="Cross-vendor customers: 18% of customers, 27% of revenue, $1,434 average lifetime revenue versus $811 for single-vendor customers." width="760">
+
+**Regulars.** Customers with 26 or more visits are 11% of customers but 41% of customer revenue. One-time buyers are also about 11% of customers but bring in only 1%.
+
+<img src="docs/images/visit_frequency.svg" alt="Share of customers versus share of revenue by lifetime visits: 26+ visit customers are 11% of customers and 41% of revenue." width="760">
+
+Charts are generated from the marts by `scripts/make_charts.py` as SVGs that follow your light or dark theme.
+
 ### Design choices
 
 - **Raw data lands untouched.** Data is extracted and loaded first, then transformed in the warehouse, so any parsing rule can be fixed and rebuilt without re-pulling from a vendor.
@@ -181,7 +199,7 @@ uv run dbt build --project-dir dbt                            # seeds, models, t
 uv run dbt docs generate --project-dir dbt && uv run dbt docs serve --project-dir dbt
 ```
 
-Then query the marts in Snowflake, e.g. `select * from cannabis_analytics.dev_marts.mart_product_pricing`.
+Then query the marts in Snowflake, e.g. `select * from cannabis_analytics.dev_marts.mart_product_pricing`, or regenerate the README charts with `uv run python scripts/make_charts.py`.
 
 ## Repository layout
 
@@ -196,5 +214,6 @@ dbt/
   models/marts/         star schema and analysis marts
   seeds/                stores, product catalog, tax rates
 docs/vendor_feeds.md    vendor feed specifications
+docs/images/            README charts (from scripts/make_charts.py)
 tests/                  Python tests for the generator and loader
 ```
