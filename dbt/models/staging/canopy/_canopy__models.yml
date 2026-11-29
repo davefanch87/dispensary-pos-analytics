@@ -44,6 +44,16 @@ models:
       - name: email
         description: Lower-cased and trimmed.
 
+  - name: stg_canopy__customer_versions
+    description: >
+      Every insert/update version of each Canopy customer, for identity
+      matching across attribute changes.
+    columns:
+      - name: change_seq
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests: [not_null]
+
   - name: stg_canopy__products
     description: Canopy product master with weight normalized to grams.
     columns:

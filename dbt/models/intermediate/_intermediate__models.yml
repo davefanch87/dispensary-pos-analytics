@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: int_stores
+    description: Store registry plus the combined tax rate for the store's market.
+    columns:
+      - name: store_id
+        data_tests: [unique, not_null]
+      - name: total_tax_rate
+        data_tests: [not_null]
+
+  - name: int_products__greentill_parsed
+    description: >
+      Each distinct GreenTill typed product name split into base name plus
+      weight (g) or potency (mg), handling "3.5g", "- 1/8", "(3.5 g)", "100MG".
+    columns:
+      - name: product_name
+        data_tests: [unique, not_null]
+
+  - name: int_products__vendor_map
+    description: >
+      Every vendor product mapped to the master catalog. SKU match first,
+      then name + category + size. match_method says which rule matched.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [vendor, vendor_product_key]
+    columns:
+      - name: product_id
+        description: Catalog product; null means no rule matched.
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('product_catalog'), field: product_id}}
+      - name: match_method
+        data_tests:
+          - accepted_values: {arguments: {values: [sku, name_size]}}
+
+  - name: int_customers__attributes
+    description: >
+      Identifying attributes (phone, email, name+DOB) seen for each vendor
+      customer record, including values that later changed.
+
+  - name: int_customers__identity_map
+    description: >
+      Vendor customer records resolved into people (customer_key) by linking
+      records that share any identifying attribute, transitively.
+      Validated against simulator truth: 115,795 keys for 115,788 people.
+      Known limits of exact matching: (1) a customer who changed phone, seen
+      by GreenTill only with the old phone + email and by LeafLedger only with
+      the new phone (LeafLedger has no email), shares no attribute and stays
+      split; (2) two different people with the same name and DOB are merged.
+      A probabilistic tier (e.g. name + market) could address (1) at the cost
+      of more false merges.
+    columns:
+      - name: record_key
+        data_tests: [unique, not_null]
+      - name: customer_key
+        data_tests: [not_null]
+      - name: is_converged
+        description: Label propagation reached a stable answer for this record.
+        data_tests:
+          - accepted_values: {arguments: {values: [true]}}
+
+  - name: int_sales
+    description: >
+      One row per sale across all vendors. Pre-tax amounts; Canopy tax backed
+      out; GreenTill returns folded into the original sale as refunds.
+      gross - discount = net; net + tax = total.
+    columns:
+      - name: sale_key
+        data_tests: [unique, not_null]
+      - name: store_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('int_stores'), field: store_id}}
+      - name: sale_status
+        data_tests:
+          - accepted_values: {arguments: {values: [completed, voided, refunded]}}
+      - name: business_date
+        data_tests: [not_null]
+      - name: net_amount
+        data_tests: [not_null]
+      - name: customer_key
+        description: Null for walk-ins.
+
+  - name: int_sale_lines
+    description: >
+      One row per sale line across all vendors, mapped to the catalog, with
+      order-level discounts allocated so line net_amount supports
+      product-level revenue.
+    columns:
+      - name: sale_line_key
+        data_tests: [unique, not_null]
+      - name: sale_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('int_sales'), field: sale_key}}
+      - name: product_id
+        data_tests: [not_null]
+      - name: category
+        data_tests:
+          - accepted_values: {arguments: {values: [flower, preroll, vape, edible, concentrate]}}
