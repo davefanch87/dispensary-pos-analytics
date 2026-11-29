@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from dispensary-pos-analytics!")
+"""Dispensary POS analytics: synthetic vendor feeds, Snowflake loader, and Prefect flow."""
