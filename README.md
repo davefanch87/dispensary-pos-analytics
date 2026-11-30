@@ -115,16 +115,17 @@ Charts are generated from the marts by `scripts/make_charts.py` as SVGs that fol
 - **Raw data lands untouched.** Data is extracted and loaded first, then transformed in the warehouse, so any parsing rule can be fixed and rebuilt without re-pulling from a vendor.
 - **Each vendor is its own lane.** Vendor logic lives in separate models joined by a plain union, so adding a fourth POS vendor means adding one staging folder and one model.
 - **Revenue counts completed sales only.** Voided sales never happened, and refunds here are full refunds.
-- **Audit columns on every model.** `audit_created_dt` and `audit_updated_dt` record when each table's build wrote a row. With full rebuilds they match the latest run; once models go incremental, `audit_updated_dt` becomes the watermark for the next model downstream.
+- **Audit columns on every model.** `audit_created_dt` and `audit_updated_dt` record when each table's build first and last wrote a row.
+- **Incremental facts.** `fct_sales` and `fct_sale_lines` merge only rows whose upstream sale or lines changed since their latest `audit_updated_dt`. New rows are inserted; changed rows are updated and keep their original `audit_created_dt`. A line is also reprocessed when only its sale changed, since a refund must zero out the line's revenue.
 - **No personal data in the marts.** Customer analytics use a resolved `customer_key`; names, phones, and emails stay in the internal layers.
 - **Known limits are documented.** For example, exact matching can't link a customer whose only shared detail changed between vendors (8 people), and two different people with the same name and birth date were merged (1 pair).
 
 ### Beyond the simulation
 
-Each run currently rebuilds the warehouse from a full year of files. If feeds arrived a little at a time, or volumes grew well past this simulation, these are the changes I'd consider:
+Apart from the incremental facts, each run rebuilds the warehouse from a full year of files. If feeds arrived a little at a time, or volumes grew well past this simulation, these are the changes I'd consider:
 
 - **Continuous file landing.** The loader already picks up only new files. If files arrived throughout the day, they could land in cloud storage and be ingested by Snowpipe as they arrive, with the pipeline running on each drop instead of once a day.
-- **Incremental dbt models.** Everything currently rebuilds in full (about a minute at 1.7M sales). As history grows, the large tables (GreenTill deduplication, sales, sale lines, and the facts) could become incremental models that merge only recent data. They'd need a lookback window, because the simulated vendors revise past records: LeafLedger re-sends voided and refunded orders, Canopy sends late updates and deletes, and GreenTill re-exports the last 7 days.
+- **More incremental models.** The facts are incremental, but the models feeding them still rebuild in full (about a minute at 1.7M sales), so today every run reprocesses every fact row. As history grows, the large upstream tables (GreenTill deduplication, `int_sales`, `int_sale_lines`) could become incremental too, so only changed rows flow through. They'd need a lookback window, because the simulated vendors revise past records: LeafLedger re-sends voided and refunded orders, Canopy sends late updates and deletes, and GreenTill re-exports the last 7 days.
 - **Late-feed detection.** dbt source freshness checks on each RAW table could flag a vendor whose feed stops arriving.
 - **Customer history.** A dbt snapshot could keep every version of each customer's details, not just the current one.
 - **Customer matching stays a full rebuild.** One new record can link two existing customers into one, so matching is recomputed rather than patched. At much larger scale it could run on its own, less frequent schedule.
