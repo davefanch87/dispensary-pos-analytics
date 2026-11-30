@@ -73,5 +73,6 @@ unpivoted as (
     where dob is not null and first_name is not null and last_name is not null
 )
 
-select distinct record_key, vendor, attr_type, attr_value
+select distinct record_key, vendor, attr_type, attr_value,
+    {{ audit_columns() }}
 from unpivoted

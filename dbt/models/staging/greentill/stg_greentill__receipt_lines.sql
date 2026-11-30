@@ -18,5 +18,6 @@ select
     try_to_number(qty) as quantity,
     {{ parse_money('unit_price') }} as unit_price,
     try_to_number(qty) * {{ parse_money('unit_price') }} as gross_amount,
-    {{ parse_money('line_discount') }} as discount_amount
+    {{ parse_money('line_discount') }} as discount_amount,
+    {{ audit_columns() }}
 from {{ ref('base_greentill__sales_lines') }}

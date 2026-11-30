@@ -18,6 +18,7 @@ select
     lines.gross_amount,
     lines.line_discount_amount + lines.allocated_order_discount_amount as discount_amount,
     lines.net_amount,
-    iff(sales.sale_status = 'completed', lines.net_amount, 0) as revenue_amount
+    iff(sales.sale_status = 'completed', lines.net_amount, 0) as revenue_amount,
+    {{ audit_columns() }}
 from {{ ref('int_sale_lines') }} as lines
 inner join {{ ref('int_sales') }} as sales using (sale_key)

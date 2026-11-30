@@ -41,5 +41,6 @@ select
             end,
             try_to_number(regexp_substr(n, '([0-9.]+) ?g$', 1, 1, 'e', 1), 6, 2)
         )
-    end::number(6, 2) as weight_g
+    end::number(6, 2) as weight_g,
+    {{ audit_columns() }}
 from normalized

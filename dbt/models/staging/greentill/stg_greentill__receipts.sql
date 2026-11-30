@@ -38,5 +38,6 @@ select
 
     line_count,
     last_seen_snapshot_date,
-    _file_name
+    _file_name,
+    {{ audit_columns() }}
 from receipts

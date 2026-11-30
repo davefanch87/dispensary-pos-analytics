@@ -14,8 +14,9 @@ with unioned as (
 )
 
 select
-    unioned.*,
-    identity.customer_key
+    unioned.* exclude (audit_created_dt, audit_updated_dt),
+    identity.customer_key,
+    {{ audit_columns() }}
 from unioned
 left join {{ ref('int_customers__identity_map') }} as identity
     on identity.record_key = unioned.customer_record_key

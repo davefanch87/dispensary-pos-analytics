@@ -43,5 +43,6 @@ select
         when 3 then 'edible'
         when 4 then 'vape'
         when 5 then 'flower'
-    end as daily_deal_category
+    end as daily_deal_category,
+    {{ audit_columns() }}
 from days

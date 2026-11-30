@@ -60,7 +60,8 @@ select
         when summary.first_purchase_date > dateadd(day, -90, as_of.as_of_date) then 'new'
         when summary.last_purchase_date <= dateadd(day, -90, as_of.as_of_date) then 'lapsed'
         else 'active'
-    end as customer_segment
+    end as customer_segment,
+    {{ audit_columns() }}
 from summary
 cross join as_of
 inner join home_store using (customer_key)

@@ -25,6 +25,7 @@ select
     sales.net_amount,
     sales.tax_amount,
     sales.total_amount,
-    iff(sales.sale_status = 'completed', sales.net_amount, 0) as revenue_amount
+    iff(sales.sale_status = 'completed', sales.net_amount, 0) as revenue_amount,
+    {{ audit_columns() }}
 from {{ ref('int_sales') }} as sales
 inner join units using (sale_key)

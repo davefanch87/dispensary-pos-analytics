@@ -14,5 +14,6 @@ select
     raw:dob::date as dob,
     is_deleted,
     {{ epoch_ms_to_utc('raw:_ts_ms') }} as last_changed_at_utc,
-    raw:_seq::number as last_change_seq
+    raw:_seq::number as last_change_seq,
+    {{ audit_columns() }}
 from customers

@@ -34,7 +34,8 @@
         (c.gross_amount - c.line_discount_amount - c.order_discount_amount + c.tax_amount)
             ::number(12, 2) as total_amount,
         c.payment_method::varchar as payment_method,
-        c.line_count::number(38, 0) as line_count
+        c.line_count::number(38, 0) as line_count,
+        {{ audit_columns() }}
     from {{ cte }} as c
     inner join {{ ref('int_stores') }} as s
         on s.vendor = c.vendor
@@ -66,7 +67,8 @@
         l.line_discount_amount::number(12, 2) as line_discount_amount,
         l.allocated_order_discount_amount,
         (l.pre_order_discount_amount - l.allocated_order_discount_amount)::number(12, 2)
-            as net_amount
+            as net_amount,
+        {{ audit_columns() }}
     from (
         select
             l.*,

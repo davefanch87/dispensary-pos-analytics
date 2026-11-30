@@ -59,5 +59,6 @@ select
     *,
     -- Still inside the 7-day window of a later snapshot, yet missing from it.
     last_seen_snapshot_date < least(latest_snapshot_date, dateadd(day, 6, sold_at_local::date))
-        as is_voided
+        as is_voided,
+    {{ audit_columns() }}
 from parsed

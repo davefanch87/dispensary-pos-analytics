@@ -67,7 +67,8 @@ select
     case
         when by_sku.product_id is not null then 'sku'
         when by_name.product_id is not null then 'name_size'
-    end as match_method
+    end as match_method,
+    {{ audit_columns() }}
 from vendor_products as vp
 left join catalog as by_sku
     on by_sku.sku = vp.sku

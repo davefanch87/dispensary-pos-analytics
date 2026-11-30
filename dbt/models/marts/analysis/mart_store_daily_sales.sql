@@ -38,7 +38,8 @@ select
     daily.unique_customers,
     round(daily.identified_orders / nullif(daily.orders, 0), 4) as identified_share,
     daily.voided_sales,
-    daily.refunded_sales
+    daily.refunded_sales,
+    {{ audit_columns() }}
 from daily
 inner join {{ ref('dim_stores') }} as stores using (store_id)
 inner join {{ ref('dim_dates') }} as dates on dates.date_day = daily.business_date

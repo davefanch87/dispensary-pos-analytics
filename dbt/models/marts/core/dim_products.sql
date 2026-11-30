@@ -20,6 +20,7 @@ select
     catalog.thc_pct,
     catalog.list_price,
     coalesce(name_variants.vendor_name_variants, 0) as vendor_name_variants,
-    coalesce(name_variants.vendors_carrying, 0) as vendors_carrying
+    coalesce(name_variants.vendors_carrying, 0) as vendors_carrying,
+    {{ audit_columns() }}
 from {{ ref('product_catalog') }} as catalog
 left join name_variants using (product_id)
