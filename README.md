@@ -70,6 +70,16 @@ The simulated year covers 14 stores in Colorado, Michigan, and Illinois: about 1
      - **`mart_customer_cohorts`:** customer retention.
 4. **Orchestrate** (`src/.../flows`): a Prefect flow loads all three vendors in parallel, then runs `dbt build` only if every load succeeded.
 
+### A full run
+
+A complete rebuild in Prefect: simulate the year, load the three vendors in parallel (9.2M rows into `RAW`), then `dbt build` (35 models and seeds, 125 tests), in a little over 4 minutes.
+
+<img src="docs/images/prefect_flow_run.png" alt="Prefect flow run graph: generate, then load_leafledger, load_canopy and load_greentill in parallel, then dbt_build. Completed in 4m 17s." width="760">
+
+The dbt lineage graph, from the six `RAW` sources on the left, through staging and the per-vendor intermediate models, to the marts on the right:
+
+<img src="docs/images/dbt_lineage.png" alt="dbt lineage graph showing raw sources, staging models, per-vendor intermediate models, unions, and marts." width="760">
+
 ### Results, checked against the answer key
 
 | Check | Result |
@@ -214,6 +224,6 @@ dbt/
   models/marts/         star schema and analysis marts
   seeds/                stores, product catalog, tax rates
 docs/vendor_feeds.md    vendor feed specifications
-docs/images/            README charts (from scripts/make_charts.py)
+docs/images/            README charts (scripts/make_charts.py) and run screenshots
 tests/                  Python tests for the generator and loader
 ```
