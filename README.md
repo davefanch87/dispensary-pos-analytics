@@ -44,7 +44,7 @@ flowchart LR
 
 ### The problem
 
-A data company that combines dispensary sales across many stores gets the same kind of data from many POS vendors, and no two look alike. This project simulates that with three fictional vendors, each built around a common real-world feed style:
+Combining sales from dispensaries on different POS systems can mean reconciling feeds that differ in format, timing, and conventions. This project simulates that with three fictional vendors, each built around a different feed style:
 
 | Vendor | Feed | Quirks the pipeline has to handle |
 |---|---|---|
@@ -52,7 +52,7 @@ A data company that combines dispensary sales across many stores gets the same k
 | **GreenTill** | Nightly CSV per store | Each file repeats the last 7 days; local times with no timezone; money as `"$40.00"` / `"($4.00)"`; order tax repeated on every line; product names typed by staff (`BLUE DREAM - 1/8`) |
 | **Canopy** | Change-data-capture (CDC) records | Insert/update/delete rows to apply in order; tax-inclusive prices; units in g, mg, or oz |
 
-The simulated year covers 14 stores in Colorado, Michigan, and Illinois: about 1.7M sales, 130K customers, and 200 products. It includes realistic patterns (weekend and 4/20 spikes, weekday deals, customers who shop at stores on different POS systems, and customers who change their phone or email). The simulator also writes an **answer key**, so every stage of the pipeline can be checked against the truth. Full feed specs: [docs/vendor_feeds.md](docs/vendor_feeds.md).
+The simulated year covers 14 stores in Colorado, Michigan, and Illinois: about 1.7M sales, 130K customers, and 200 products. It includes patterns such as weekend and 4/20 spikes, weekday deals, customers who shop at stores on different POS systems, and customers who change their phone or email. The simulator also writes an **answer key**, so every stage of the pipeline can be checked against the truth. Full feed specs: [docs/vendor_feeds.md](docs/vendor_feeds.md).
 
 ### The pipeline
 
@@ -118,16 +118,16 @@ Charts are generated from the marts by `scripts/make_charts.py` as SVGs that fol
 - **No personal data in the marts.** Customer analytics use a resolved `customer_key`; names, phones, and emails stay in the internal layers.
 - **Known limits are documented.** For example, exact matching can't link a customer whose only shared detail changed between vendors (8 people), and two different people with the same name and birth date were merged (1 pair).
 
-### From simulation to production
+### Beyond the simulation
 
-Today each run rebuilds the warehouse from a full year of files. Real vendor feeds arrive a little at a time and keep revising the past, so production would keep the same shape but change a few things:
+Each run currently rebuilds the warehouse from a full year of files. If feeds arrived a little at a time, or volumes grew well past this simulation, these are the changes I'd consider:
 
-- **Files land continuously.** The loader already picks up only new files. In production, vendor files would land in cloud storage and Snowpipe would ingest them as they arrive, with the pipeline running on each drop instead of once a day.
-- **Incremental dbt models.** Everything currently rebuilds in full (about a minute at 1.7M sales). As history grows, the large tables (GreenTill deduplication, sales, sale lines, and the facts) would become incremental models that merge only recent data. They'd use a lookback window, because vendors change past records: LeafLedger re-sends voided and refunded orders, Canopy sends late updates and deletes, and GreenTill re-exports the last 7 days.
-- **Late-feed detection.** dbt source freshness checks on each RAW table would flag a vendor whose feed stops arriving.
-- **Customer history.** A dbt snapshot would keep every version of each customer's details, not just the current one.
-- **Customer matching stays a full rebuild.** One new record can link two existing customers into one, so matching is recomputed rather than patched. At much larger scale it would run on its own, less frequent schedule.
-- **Scaling to more vendors and stores.** A new POS vendor means an adapter, a staging folder, and one conform model added to the union. Large tables would be clustered by business date, and the warehouse sized up only for heavy rebuilds.
+- **Continuous file landing.** The loader already picks up only new files. If files arrived throughout the day, they could land in cloud storage and be ingested by Snowpipe as they arrive, with the pipeline running on each drop instead of once a day.
+- **Incremental dbt models.** Everything currently rebuilds in full (about a minute at 1.7M sales). As history grows, the large tables (GreenTill deduplication, sales, sale lines, and the facts) could become incremental models that merge only recent data. They'd need a lookback window, because the simulated vendors revise past records: LeafLedger re-sends voided and refunded orders, Canopy sends late updates and deletes, and GreenTill re-exports the last 7 days.
+- **Late-feed detection.** dbt source freshness checks on each RAW table could flag a vendor whose feed stops arriving.
+- **Customer history.** A dbt snapshot could keep every version of each customer's details, not just the current one.
+- **Customer matching stays a full rebuild.** One new record can link two existing customers into one, so matching is recomputed rather than patched. At much larger scale it could run on its own, less frequent schedule.
+- **Scaling to more vendors and stores.** A new POS vendor means an adapter, a staging folder, and one conform model added to the union. Large tables could be clustered by business date, and the warehouse sized up only for heavy rebuilds.
 
 ## Run it yourself
 
