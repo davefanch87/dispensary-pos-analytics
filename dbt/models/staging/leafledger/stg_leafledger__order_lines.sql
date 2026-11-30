@@ -35,7 +35,8 @@ select
     {{ cents_to_dollars('lines.line:unit_price_cents') }} as unit_price,
     {{ cents_to_dollars('lines.line:qty::number * lines.line:unit_price_cents::number') }} as gross_amount,
     {{ cents_to_dollars('coalesce(line_discounts.discount_cents, 0)') }} as discount_amount,
-    line_discounts.discount_codes
+    line_discounts.discount_codes,
+    {{ audit_columns() }}
 from lines
 left join line_discounts
     on line_discounts.order_id = lines.order_id

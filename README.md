@@ -115,6 +115,7 @@ Charts are generated from the marts by `scripts/make_charts.py` as SVGs that fol
 - **Raw data lands untouched.** Data is extracted and loaded first, then transformed in the warehouse, so any parsing rule can be fixed and rebuilt without re-pulling from a vendor.
 - **Each vendor is its own lane.** Vendor logic lives in separate models joined by a plain union, so adding a fourth POS vendor means adding one staging folder and one model.
 - **Revenue counts completed sales only.** Voided sales never happened, and refunds here are full refunds.
+- **Audit columns on every model.** `audit_created_dt` and `audit_updated_dt` record when each table's build wrote a row. With full rebuilds they match the latest run; once models go incremental, `audit_updated_dt` becomes the watermark for the next model downstream.
 - **No personal data in the marts.** Customer analytics use a resolved `customer_key`; names, phones, and emails stay in the internal layers.
 - **Known limits are documented.** For example, exact matching can't link a customer whose only shared detail changed between vendors (8 people), and two different people with the same name and birth date were merged (1 pair).
 

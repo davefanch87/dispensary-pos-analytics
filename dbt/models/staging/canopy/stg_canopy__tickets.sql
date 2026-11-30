@@ -25,5 +25,6 @@ select
     tickets.raw:total::number(12, 2) as total_incl_tax,
     lower(tickets.raw:payment_type::string) as payment_method,
     tickets.raw:_seq::number as last_change_seq,
-    tickets._file_name
+    tickets._file_name,
+    {{ audit_columns() }}
 from tickets

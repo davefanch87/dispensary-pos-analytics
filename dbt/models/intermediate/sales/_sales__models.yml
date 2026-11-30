@@ -59,6 +59,12 @@ anchors:
         data_type: varchar
       - name: line_count
         data_type: number(38, 0)
+      - name: audit_created_dt
+        data_type: timestamp_ntz
+        description: When this model's build inserted the row (UTC). Once incremental, set on insert and left unchanged when an existing row is updated.
+      - name: audit_updated_dt
+        data_type: timestamp_ntz
+        description: When this model's build last wrote the row (UTC). Watermark for downstream incremental models.
 
   - &sale_line_columns
       - name: sale_line_key
@@ -96,6 +102,12 @@ anchors:
         description: >
           Pre-tax line revenue after line and allocated order discounts. Cent
           rounding can leave a sale's lines 1 cent off int_sales.net_amount.
+      - name: audit_created_dt
+        data_type: timestamp_ntz
+        description: When this model's build inserted the row (UTC). Once incremental, set on insert and left unchanged when an existing row is updated.
+      - name: audit_updated_dt
+        data_type: timestamp_ntz
+        description: When this model's build last wrote the row (UTC). Watermark for downstream incremental models.
 
 models:
   # Per-vendor conform models ------------------------------------------------

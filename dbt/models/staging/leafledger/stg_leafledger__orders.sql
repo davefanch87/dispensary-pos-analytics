@@ -46,7 +46,8 @@ select
 
     orders.version_count,
     orders._file_name,
-    orders._loaded_at
+    orders._loaded_at,
+    {{ audit_columns() }}
 from orders
 left join taxes on taxes.order_id = orders.raw:order_id::string
 left join payments on payments.order_id = orders.raw:order_id::string

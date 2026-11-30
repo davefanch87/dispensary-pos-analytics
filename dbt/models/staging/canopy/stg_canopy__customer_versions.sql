@@ -11,6 +11,7 @@ select
     raw:last_name::string as last_name,
     {{ normalize_email('raw:email::string') }} as email,
     {{ normalize_phone('raw:phone::string') }} as phone,
-    raw:dob::date as dob
+    raw:dob::date as dob,
+    {{ audit_columns() }}
 from {{ source('raw', 'canopy_customers') }}
 where raw:_op::string in ('I', 'U')

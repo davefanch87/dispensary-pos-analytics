@@ -20,6 +20,7 @@ select
     stores.market,
     stores.timezone,
     stores.license_number,
-    rates.total_tax_rate::number(6, 4) as total_tax_rate
+    rates.total_tax_rate::number(6, 4) as total_tax_rate,
+    {{ audit_columns() }}
 from stores
 left join rates on rates.market = stores.market

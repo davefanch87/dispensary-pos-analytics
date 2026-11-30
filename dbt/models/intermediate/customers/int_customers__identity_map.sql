@@ -56,5 +56,6 @@ select
     split_part(final.record_key, ':', 1) as vendor,
     md5(final.label) as customer_key,
     count(*) over (partition by final.label) as records_in_customer,
-    final.is_converged
+    final.is_converged,
+    {{ audit_columns() }}
 from final

@@ -20,5 +20,6 @@ select
         when 'oz' then raw:net_weight::number(10, 2) * 28
     end::number(6, 2) as weight_g,
     iff(raw:uom::string = 'mg', raw:net_weight::number(6, 0), null) as thc_mg,
-    is_deleted
+    is_deleted,
+    {{ audit_columns() }}
 from products

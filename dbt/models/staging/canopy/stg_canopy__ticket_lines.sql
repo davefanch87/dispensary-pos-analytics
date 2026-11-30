@@ -12,5 +12,6 @@ select
     raw:qty::number as quantity,
     raw:price::number(12, 2) as line_total_incl_tax,
     is_deleted,
-    raw:_seq::number as last_change_seq
+    raw:_seq::number as last_change_seq,
+    {{ audit_columns() }}
 from lines

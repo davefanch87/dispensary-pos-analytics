@@ -34,7 +34,8 @@ select
     cohort_sizes.cohort_customers,
     count(*) as active_customers,
     round(count(*) / cohort_sizes.cohort_customers, 4) as retention_rate,
-    sum(purchases.revenue) as revenue
+    sum(purchases.revenue) as revenue,
+    {{ audit_columns() }}
 from purchases
 inner join cohorts using (customer_key)
 inner join cohort_sizes using (cohort_month)

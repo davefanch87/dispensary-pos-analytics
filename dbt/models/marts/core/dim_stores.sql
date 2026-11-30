@@ -6,5 +6,6 @@ select
     vendor as pos_vendor,
     timezone,
     license_number,
-    total_tax_rate
+    total_tax_rate,
+    {{ audit_columns() }}
 from {{ ref('int_stores') }}

@@ -33,7 +33,8 @@ select
     round(sum(lines.gross_amount) / sum(lines.quantity), 2) as avg_shelf_price,
     round(sum(lines.net_amount) / sum(lines.quantity), 2) as avg_realized_price,
     round(1 - sum(lines.net_amount) / nullif(sum(lines.gross_amount), 0), 4) as discount_rate,
-    round(sum(lines.gross_amount) / sum(lines.quantity) / products.list_price, 3) as price_vs_list
+    round(sum(lines.gross_amount) / sum(lines.quantity) / products.list_price, 3) as price_vs_list,
+    {{ audit_columns() }}
 from lines
 inner join {{ ref('dim_products') }} as products using (product_id)
 group by 1, 2, 3, 4, 5, 6
