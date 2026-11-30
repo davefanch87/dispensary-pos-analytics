@@ -26,7 +26,7 @@ RAW_DIR = REPO_ROOT / "data" / "raw"
 DBT_DIR = REPO_ROOT / "dbt"
 
 
-@task
+@task(task_run_name="generate")
 def generate(days: int, tickets_per_store_day: float, seed: int) -> int:
     """Simulate the world and rewrite every vendor's raw feed files."""
     logger = get_run_logger()
@@ -46,7 +46,7 @@ def generate(days: int, tickets_per_store_day: float, seed: int) -> int:
     return len(ds.sales)
 
 
-@task(retries=2, retry_delay_seconds=30)
+@task(task_run_name="load_{vendor}", retries=2, retry_delay_seconds=30)
 def load_vendor(vendor: str, full_refresh: bool) -> dict[str, int]:
     """Stage and COPY one vendor's files into RAW. Returns rows loaded per table."""
     logger = get_run_logger()
@@ -64,7 +64,7 @@ def load_vendor(vendor: str, full_refresh: bool) -> dict[str, int]:
     return {r.table: r.rows_loaded for r in results}
 
 
-@task
+@task(task_run_name="dbt_build")
 def dbt_build(select: str | None = None) -> None:
     """Run `dbt build` (seeds, models, tests). Fails if any node fails."""
     logger = get_run_logger()
